@@ -10,24 +10,28 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
-    <!-- Firebase SDK -->
+   <!-- Firebase SDK -->
     <script type="module">
         import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
         import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, updateDoc, query, orderBy, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
 
         const firebaseConfig = {
-  apiKey: "AIzaSyDlQ33CafYSrKe2SZb0T2UlbOd3TRCqhhI",
-  authDomain: "rekaptahfidz.firebaseapp.com",
-  projectId: "rekaptahfidz",
-  storageBucket: "rekaptahfidz.firebasestorage.app",
-  messagingSenderId: "371504357001",
-  appId: "1:371504357001:web:9968742345c46e9eb17058",
-  measurementId: "G-9N26JNBHK6"
-};
+            apiKey: "AIzaSyDlQ33CafYSrKe2SZb0T2UlbOd3TRCqhhI",
+            authDomain: "rekaptahfidz.firebaseapp.com",
+            projectId: "rekaptahfidz",
+            storageBucket: "rekaptahfidz.firebasestorage.app",
+            messagingSenderId: "371504357001",
+            appId: "1:371504357001:web:9968742345c46e9eb17058",
+            measurementId: "G-9N26JNBHK6"
+        };
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        
+        // [UPDATE] Mendefinisikan db menggunakan getFirestore
+        const db = getFirestore(app);
+
+        // [UPDATE] Baris getAnalytics(app) dihapus agar tidak memunculkan error karena tidak di-import
 
         window.db = db;
         window.firestore = { collection, addDoc, getDocs, deleteDoc, doc, updateDoc, query, orderBy, onSnapshot };
